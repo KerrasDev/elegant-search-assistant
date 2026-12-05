@@ -1,0 +1,25 @@
+{
+  "manifest_version": 3,
+  "name": "Elegant Search Assistant",
+  "version": "0.0.0",
+  "description": "تبديل سريع بين محركات البحث مع فك التوجيه وفلاتر النتائج — وريث وظائف Google & Baidu Switcher",
+  "background": {
+    "service_worker": "browser/background.js",
+    "scripts": ["browser/background.js"]
+  },
+  "commands": {
+    "open-settings": {
+      "suggested_key": { "default": "Alt+E" },
+      "description": "فتح الإعدادات (Alt+E الأصلي — setConfigure)"
+    },
+    "open-popup": {
+      "suggested_key": { "default": "Alt+V" },
+      "description": "قائمة المحركات المفضلة (Alt+V الأصلي — listEngine)"
+    },
+    "open-filters": {
+      "suggested_key": { "default": "Alt+B" },
+      "description": "فلاتر النتائج (Alt+B الأصلي — filterResult)"
+    }
+  },
+  "permissions": ["storage"]
+}

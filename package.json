@@ -1,0 +1,27 @@
+{
+  "name": "elegant-search-assistant",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Elegant Search Engine Assistant — P05 Extension Core (TypeScript, zero runtime dependencies)",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "check:deps": "node scripts/check-dependencies.mjs",
+    "build": "node scripts/build.mjs",
+    "size-report": "node scripts/size-report.mjs",
+    "verify:runtime-deps": "node scripts/verify-runtime-deps.mjs",
+    "test": "node scripts/smoke/run-all.mjs",
+    "test:e2e": "node scripts/e2e/run-scenarios.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "playwright": "^1.65.2",
+    "typescript": "^7.0.2"
+  },
+  "allowScripts": {
+    "esbuild@0.28.2": true
+  }
+}

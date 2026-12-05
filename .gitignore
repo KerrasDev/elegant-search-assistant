@@ -1,0 +1,12 @@
+# اعتماديات التطوير — لا تدخل الحزمة النهائية أبدًا
+node_modules/
+
+# مخرجات البناء — تُقاس عبر size-report ولا تُرفع للمستودع
+dist/
+
+# مخلفات TypeScript
+*.tsbuildinfo
+
+# ملفات النظام
+.DS_Store
+Thumbs.db
