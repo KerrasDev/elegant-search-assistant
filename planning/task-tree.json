@@ -1,0 +1,1691 @@
+{
+  "schema_version": "2.0.0",
+  "project": {
+    "id": "FUTURE-SMILE-V5",
+    "name": "Future Smile V5",
+    "analysis_date": "2026-12-05",
+    "organization_model": "domain-based"
+  },
+  "domains": [
+    {
+      "id": "D01",
+      "name": "Frontend",
+      "description": "Frontend architecture and interfaces: Astro landing page, UI components, RTL/LTR support, Admin CMS interface, PWA frontend, accessibility, responsive design, design tokens and styling.",
+      "work_packages": [
+        {
+          "id": "D01-WP01",
+          "name": "Landing Page",
+          "tasks": [
+            {
+              "id": "D01-T001",
+              "domain_id": "D01",
+              "work_package_id": "D01-WP01",
+              "title": "Astro landing page build verification",
+              "description": "Astro landing page builds successfully per the verified project analysis. This task records the verified build baseline; content completeness is not audited by this finding.",
+              "type": "implementation",
+              "priority": "high",
+              "status": "completed",
+              "dependencies": [],
+              "acceptance_criteria": [
+                "Production build completes without errors",
+                "Landing page renders correctly from the built output"
+              ],
+              "verification": "Re-run the landing page production build and confirm zero errors before each release.",
+              "risk": "low",
+              "complexity": "medium",
+              "owner_role": "frontend-engineer",
+              "approval_required": false,
+              "blocking_reason": null,
+              "evidence": "Verified finding (2026-12-05 analysis): landing page build passes."
+            },
+            {
+              "id": "D01-T002",
+              "domain_id": "D01",
+              "work_package_id": "D01-WP01",
+              "title": "RTL/LTR rendering verification",
+              "description": "Bidirectional (RTL/LTR) rendering of the landing page is verified by passing tests per the verified project analysis.",
+              "type": "testing",
+              "priority": "medium",
+              "status": "completed",
+              "dependencies": [],
+              "acceptance_criteria": [
+                "RTL and LTR layouts render correctly",
+                "Bidirectional text tests pass"
+              ],
+              "verification": "Run the RTL/LTR test suite in CI; tests must remain green on every change to layout or i18n handling.",
+              "risk": "low",
+              "complexity": "medium",
+              "owner_role": "frontend-engineer",
+              "approval_required": false,
+              "blocking_reason": null,
+              "evidence": "Verified finding (2026-12-05 analysis): RTL/LTR tests pass."
+            }
+          ]
+        },
+        {
+          "id": "D01-WP02",
+          "name": "Design System & Styling",
+          "tasks": [
+            {
+              "id": "D01-T003",
+              "domain_id": "D01",
+              "work_package_id": "D01-WP02",
+              "title": "Define design tokens and styling foundation",
+              "description": "Establish the design token set (colors, typography, spacing) and styling architecture shared by landing page, CMS and PWA interfaces.",
+              "type": "implementation",
+              "priority": "medium",
+              "status": "not_started",
+              "dependencies": [],
+              "acceptance_criteria": [
+                "Token definitions exist in a single consumable source",
+                "Landing page styles consume tokens instead of ad-hoc values"
+              ],
+              "verification": "Code review confirms tokens are the single styling source; no duplicated hardcoded values in shared components.",
+              "risk": "low",
+              "complexity": "medium",
+              "owner_role": "frontend-engineer",
+              "approval_required": false,
+              "blocking_reason": null,
+              "evidence": null
+            },
+            {
+              "id": "D01-T004",
+              "domain_id": "D01",
+              "work_package_id": "D01-WP02",
+              "title": "Responsive layout standards",
+              "description": "Define and apply responsive breakpoints and layout rules across all frontend surfaces (landing page, CMS, PWA).",
+              "type": "implementation",
+              "priority": "medium",
+              "status": "not_started",
+              "dependencies": ["D01-T003"],
+              "acceptance_criteria": [
+                "Breakpoint set documented and applied",
+                "Key views verified at mobile, tablet and desktop widths"
+              ],
+              "verification": "Visual check at defined breakpoints; snapshot or manual review recorded.",
+              "risk": "low",
+              "complexity": "medium",
+              "owner_role": "frontend-engineer",
+              "approval_required": false,
+              "blocking_reason": null,
+              "evidence": null
+            },
+            {
+              "id": "D01-T005",
+              "domain_id": "D01",
+              "work_package_id": "D01-WP02",
+              "title": "Accessibility conformance audit and remediation",
+              "description": "Audit all frontend surfaces for accessibility conformance and remediate findings. Scope covers the landing page first, then CMS and PWA as they are built.",
+              "type": "analysis",
+              "priority": "medium",
+              "status": "not_started",
+              "dependencies": ["D01-T001"],
+              "acceptance_criteria": [
+                "Audit report with per-surface findings exists",
+                "Critical accessibility findings remediated and re-verified"
+              ],
+              "verification": "Audit report reviewed; remediation confirmed by repeat audit or automated accessibility checks.",
+              "risk": "medium",
+              "complexity": "medium",
+              "owner_role": "frontend-engineer",
+              "approval_required": false,
+              "blocking_reason": null,
+              "evidence": null
+            }
+          ]
+        },
+        {
+          "id": "D01-WP03",
+          "name": "Admin CMS Interface",
+          "tasks": [
+            {
+              "id": "D01-T006",
+              "domain_id": "D01",
+              "work_package_id": "D01-WP03",
+              "title": "Admin CMS interface implementation",
+              "description": "Implement the Admin CMS interface as a distinct frontend work package (verified finding: CMS must be tracked as a distinct frontend work package). Depends on the backend API contracts and the administrative permissions governance.",
+              "type": "implementation",
+              "priority": "high",
+              "status": "not_started",
+              "dependencies": ["D02-T002", "D07-T003"],
+              "acceptance_criteria": [
+                "CMS screens cover the administrative capabilities defined by approved API contracts",
+                "CMS actions enforce the permissions defined by D07-T003"
+              ],
+              "verification": "End-to-end walkthrough of CMS flows against the running backend; permission boundaries tested.",
+              "risk": "medium",
+              "complexity": "high",
+              "owner_role": "frontend-engineer",
+              "approval_required": false,
+              "blocking_reason": null,
+              "evidence": null
+            }
+          ]
+        },
+        {
+          "id": "D01-WP04",
+          "name": "PWA Frontend",
+          "tasks": [
+            {
+              "id": "D01-T007",
+              "domain_id": "D01",
+              "work_package_id": "D01-WP04",
+              "title": "PWA frontend shell",
+              "description": "Implement the PWA frontend as a distinct work package (verified finding: PWA must be tracked as a distinct frontend work package): app shell, installability and offline behavior.",
+              "type": "implementation",
+              "priority": "medium",
+              "status": "not_started",
+              "dependencies": ["D01-T003"],
+              "acceptance_criteria": [
+                "PWA is installable and passes installability checks",
+                "Offline behavior defined and implemented for core views"
+              ],
+              "verification": "Installability audit tooling passes; offline scenario exercised manually and recorded.",
+              "risk": "medium",
+              "complexity": "high",
+              "owner_role": "frontend-engineer",
+              "approval_required": false,
+              "blocking_reason": null,
+              "evidence": null
+            }
+          ]
+        },
+        {
+          "id": "D01-WP05",
+          "name": "Frontend-Backend Integration",
+          "tasks": [
+            {
+              "id": "D01-T008",
+              "domain_id": "D01",
+              "work_package_id": "D01-WP05",
+              "title": "Login UI integration with backend API",
+              "description": "Integrate the login UI with the backend login API contract. Blocked functionally until the API contract is defined; integration must not bypass server-side authentication.",
+              "type": "implementation",
+              "priority": "high",
+              "status": "pending",
+              "dependencies": ["D02-T002"],
+              "acceptance_criteria": [
+                "Login UI consumes the published API contract without local shortcuts",
+                "Error and loading states handled per contract error model"
+              ],
+              "verification": "Integrated login flow exercised against a running backend; contract mismatches logged and resolved.",
+              "risk": "medium",
+              "complexity": "medium",
+              "owner_role": "frontend-engineer",
+              "approval_required": false,
+              "blocking_reason": null,
+              "evidence": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D02",
+      "name": "Backend",
+      "description": "Cloudflare Worker, API architecture, request routing, authentication implementation, session management, API validation, error handling, business logic.",
+      "work_packages": [
+        {
+          "id": "D02-WP01",
+          "name": "Worker Foundation",
+          "tasks": [
+            {
+              "id": "D02-T001",
+              "domain_id": "D02",
+              "work_package_id": "D02-WP01",
+              "title": "Worker Phase 1 foundation",
+              "description": "Worker Phase 1 foundation is implemented per the verified project analysis. This records verified implementation only; Phase 1 scope details are those of the existing Phase 1 documentation.",
+              "type": "implementation",
+              "priority": "high",
+              "status": "completed",
+              "dependencies": [],
+              "acceptance_criteria": [
+                "Worker foundation code compiles (typecheck passes)",
+                "Existing worker test suite passes"
+              ],
+              "verification": "Worker typecheck and worker test suite remain green (see D06-T001, D06-T002).",
+              "risk": "low",
+              "complexity": "medium",
+              "owner_role": "backend-engineer",
+              "approval_required": false,
+              "blocking_reason": null,
+              "evidence": "Verified findings (2026-12-05 analysis): Worker Phase 1 foundation implemented; worker typecheck passes; worker tests pass 40/40."
+            }
+          ]
+        },
+        {
+          "id": "D02-WP02",
+          "name": "API Architecture",
+          "tasks": [
+            {
+              "id": "D02-T002",
+              "domain_id": "D02",
+              "work_package_id": "D02-WP02",
+              "title": "Define API contracts",
+              "description": "Define request/response contracts for all backend endpoints, including the authentication endpoints and their error model. This contract is the integration point for frontend login (D01-T008) and CMS (D01-T006).",
+              "type": "analysis",
+              "priority": "high",
+              "status": "pending",
+              "dependencies": ["D08-T003"],
+              "acceptance_criteria": [
+                "Contract document covers every endpoint with request and response schemas",
+                "Error model consistent with auth error handling"
+              ],
+              "verification": "Contract reviewed and approved together with the authentication architecture decision record.",
+              "risk": "medium",
+              "complexity": "medium",
+              "owner_role": "backend-engineer",
+              "approval_required": false,
+              "blocking_reason": null,
+              "evidence": null
+            },
+            {
+              "id": "D02-T003",
+              "domain_id": "D02",
+              "work_package_id": "D02-WP02",
+              "title": "Request routing implementation",
+              "description": "Implement and harden request routing on the Cloudflare Worker per the approved API contracts.",
+              "type": "implementation",
+              "priority": "high",
+              "status": "not_started",
+              "dependencies": ["D02-T002"],
+              "acceptance_criteria": [
+                "Every contracted endpoint is routed to its handler",
+                "Unknown routes return the defined error response"
+              ],
+              "verification": "API integration tests (D06-T006) cover routing for every endpoint.",
+              "risk": "low",
+              "complexity": "medium",
+              "owner_role": "backend-engineer",
+              "approval_required": false,
+              "blocking_reason": null,
+              "evidence": null
+            },
+            {
+              "id": "D02-T004",
+              "domain_id": "D02",
+              "work_package_id": "D02-WP02",
+              "title": "API validation layer",
+              "description": "Implement request validation (schema/type checks) for all endpoints before handlers execute.",
+              "type": "implementation",
+              "priority": "high",
+              "status": "not_started",
+              "dependencies": ["D02-T002"],
+              "acceptance_criteria": [
+                "All endpoints validate input against contract schemas",
+                "Invalid requests are rejected with defined error responses"
+              ],
+              "verification": "Integration tests submit malformed requests and assert rejection behavior.",
+              "risk": "medium",
+              "complexity": "medium",
+              "owner_role": "backend-engineer",
+              "approval_required": false,
+              "blocking_reason": null,
+              "evidence": null
+            },
+            {
+              "id": "D02-T005",
+              "domain_id": "D02",
+              "work_package_id": "D02-WP02",
+              "title": "Export and integrate auth-errors module",
+              "description": "Verified finding: auth-errors.ts exists but is not exported. Export the module and integrate it into the unified error handling path so authentication errors use the defined error model.",
+              "type": "implementation",
+              "priority": "high",
+              "status": "pending",
+              "dependencies": [],
+              "acceptance_criteria": [
+                "auth-errors.ts is exported and consumable by other modules",
+                "Authentication error responses use the auth-errors definitions"
+              ],
+              "verification": "Typecheck passes with the module wired in; unit test asserts auth error mapping.",
+              "risk": "low",
+              "complexity": "low",
+              "owner_role": "backend-engineer",
+              "approval_required": false,
+              "blocking_reason": null,
+              "evidence": "Verified finding (2026-12-05 analysis): auth-errors.ts is not exported."
+            },
+            {
+              "id": "D02-T006",
+              "domain_id": "D02",
+              "work_package_id": "D02-WP02",
+              "title": "Business logic implementation",
+              "description": "Implement the application business logic behind the API contracts, separated from routing and validation concerns.",
+              "type": "implementation",
+              "priority": "medium",
+              "status": "not_started",
+              "dependencies": ["D02-T002"],
+              "acceptance_criteria": [
+                "Business logic isolated from transport concerns",
+                "Logic covered by unit tests"
+              ],
+              "verification": "Unit tests pass; review confirms separation from routing/validation layers.",
+              "risk": "medium",
+              "complexity": "high",
+              "owner_role": "backend-engineer",
+              "approval_required": false,
+              "blocking_reason": null,
+              "evidence": null
+            }
+          ]
+        },
+        {
+          "id": "D02-WP03",
+          "name": "Authentication & Sessions",
+          "tasks": [
+            {
+              "id": "D02-T007",
+              "domain_id": "D02",
+              "work_package_id": "D02-WP03",
+              "title": "Implement server-side session validation (replace stub)",
+              "description": "Verified finding: session validation is still a stub. Implement real server-side session validation per the approved authentication architecture. A stub existing is treated as work started but not functional.",
+              "type": "implementation",
+              "priority": "critical",
+              "status": "in_progress",
+              "dependencies": ["D08-T003"],
+              "acceptance_criteria": [
+                "Session validation verifies session integrity and expiry on every protected request",
+                "Invalid or expired sessions are rejected with the defined error model",
+                "Stub implementation fully removed"
+              ],
+              "verification": "Authentication test suite (D06-T005) covers valid, invalid and expired session cases; no stub code remains.",
+              "risk": "high",
+              "complexity": "high",
+              "owner_role": "backend-engineer",
+              "approval_required": false,
+              "blocking_reason": null,
+              "evidence": null
+            },
+            {
+              "id": "D02-T008",
+              "domain_id": "D02",
+              "work_package_id": "D02-WP03",
+              "title": "Implement login with real server-side authentication",
+              "description": "Verified finding: authentication routes remain stubs and no real server-side authentication is implemented. Implement the login endpoint against real credential verification using the security-approved password hashing (D03-T003).",
+              "type": "implementation",
+              "priority": "critical",
+              "status": "pending",
+              "dependencies": ["D02-T002", "D03-T003"],
+              "acceptance_criteria": [
+                "Login verifies credentials server-side using the approved hashing scheme",
+                "Successful login issues a session consumable by D02-T007 validation",
+                "Failed login attempts do not leak credential existence or internals"
+              ],
+              "verification": "Authentication tests cover successful login, wrong password and unknown identity paths.",
+              "risk": "high",
+              "complexity": "high",
+              "owner_role": "backend-engineer",
+              "approval_required": false,
+              "blocking_reason": null,
+              "evidence": null
+            },
+            {
+              "id": "D02-T009",
+              "domain_id": "D02",
+              "work_package_id": "D02-WP03",
+              "title": "Implement logout and session invalidation",
+              "description": "Implement logout that invalidates the server-side session so a logged-out session token is no longer valid.",
+              "type": "implementation",
+              "priority": "high",
+              "status": "not_started",
+              "dependencies": ["D02-T007", "D02-T008"],
+              "acceptance_criteria": [
+                "Logout invalidates the session server-side",
+                "Subsequent requests with the invalidated session are rejected"
+              ],
+              "verification": "Authentication tests assert post-logout rejection.",
+              "risk": "medium",
+              "complexity": "medium",
+              "owner_role": "backend-engineer",
+              "approval_required": false,
+              "blocking_reason": null,
+              "evidence": null
+            },
+            {
+              "id": "D02-T010",
+              "domain_id": "D02",
+              "work_package_id": "D02-WP03",
+              "title": "Implement session expiration and renewal",
+              "description": "Implement session expiration and renewal behavior per the security requirements (D03 scope includes session expiration security).",
+              "type": "implementation",
+              "priority": "high",
+              "status": "not_started",
+              "dependencies": ["D02-T007"],
+              "acceptance_criteria": [
+                "Sessions expire after the defined lifetime",
+                "Renewal behavior matches the approved authentication architecture"
+              ],
+              "verification": "Authentication tests cover expiry boundary and renewal paths.",
+              "risk": "medium",
+              "complexity": "medium",
+              "owner_role": "backend-engineer",
+              "approval_required": false,
+              "blocking_reason": null,
+              "evidence": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D03",
+      "name": "Security",
+      "description": "Authentication security, password hashing, session expiration, rate limiting, security headers, CORS policies, credential exposure, authorization and role enforcement.",
+      "work_packages": [
+        {
+          "id": "D03-WP01",
+          "name": "Credential & Secret Management",
+          "tasks": [
+            {
+              "id": "D03-T001",
+              "domain_id": "D03",
+              "work_package_id": "D03-WP01",
+              "title": "Credential exposure audit",
+              "description": "Verified finding: historical admin credentials remain in Git history. Conduct a systematic audit of all exposed credentials across the repository and its Git history to produce the complete rotation inventory. Git history itself must not be rewritten.",
+              "type": "analysis",
+              "priority": "high",
+              "status": "pending",
+              "dependencies": [],
+              "acceptance_criteria": [
+                "Complete inventory of exposed credentials exists",
+                "Each item classified by exposure scope and required action"
+              ],
+              "verification": "Audit report reviewed by the security owner; inventory completeness spot-checked.",
+              "risk": "high",
+              "complexity": "medium",
+              "owner_role": "security-engineer",
+              "approval_required": false,
+              "blocking_reason": null,
+              "evidence": "Verified finding (2026-12-05 analysis): historical admin credentials remain in Git history."
+            },
+            {
+              "id": "D03-T002",
+              "domain_id": "D03",
+              "work_package_id": "D03-WP01",
+              "title": "Rotate exposed admin credentials",
+              "description": "Verified finding: credential rotation remains unresolved. Rotate every credential in the audit inventory (D03-T001). Rotation only; Git history is not modified.",
+              "type": "security",
+              "priority": "critical",
+              "status": "pending",
+              "dependencies": ["D03-T001"],
+              "acceptance_criteria": [
+                "All inventoried credentials rotated",
+                "Old credentials verified as no longer valid",
+                "New credentials stored only in the approved secrets mechanism (D04-T004)"
+              ],
+              "verification": "Post-rotation check confirms old values are rejected and new values work only via the secrets mechanism.",
+              "risk": "critical",
+              "complexity": "medium",
+              "owner_role": "security-engineer",
+              "approval_required": true,
+              "blocking_reason": null,
+              "evidence": "Verified finding (2026-12-05 analysis): credential rotation remains unresolved."
+            }
+          ]
+        },
+        {
+          "id": "D03-WP02",
+          "name": "Authentication Security",
+          "tasks": [
+            {
+              "id": "D03-T003",
+              "domain_id": "D03",
+              "work_package_id": "D03-WP02",
+              "title": "Integrate hash-wasm password hashing",
+              "description": "Verified finding: hash-wasm is installed but unused. Integrate it as the password hashing mechanism per the approved authentication architecture, and define hashing parameters and verification flow for D02-T008.",
+              "type": "security",
+              "priority": "high",
+              "status": "pending",
+              "dependencies": ["D08-T003"],
+              "acceptance_criteria": [
+                "Password hashing uses hash-wasm with parameters fixed in the approved architecture",
+                "Verification flow documented and consumed by the login implementation"
+              ],
+              "verification": "Unit tests cover hash and verify round-trips; parameters match the approved decision record.",
+              "risk": "high",
+              "complexity": "medium",
+              "owner_role": "security-engineer",
+              "approval_required": false,
+              "blocking_reason": null,
+              "evidence": "Verified finding (2026-12-05 analysis): hash-wasm is installed but unused."
+            },
+            {
+              "id": "D03-T004",
+              "domain_id": "D03",
+              "work_package_id": "D03-WP02",
+              "title": "Implement real rate limiting (replace always-allow stub)",
+              "description": "Verified finding: rate limiting currently always allows requests. Implement functional rate limiting. A stub that always allows is treated as work started but not functional.",
+              "type": "security",
+              "priority": "critical",
+              "status": "in_progress",
+              "dependencies": [],
+              "acceptance_criteria": [
+                "Rate limiting enforces defined thresholds per identity and source",
+                "Exceeded limits produce the defined rejection response",
+                "Always-allow stub fully removed"
+              ],
+              "verification": "Security tests (D06-T008) drive requests beyond thresholds and assert enforcement.",
+              "risk": "critical",
+              "complexity": "medium",
+              "owner_role": "security-engineer",
+              "approval_required": false,
+              "blocking_reason": null,
+              "evidence": "Verified finding (2026-12-05 analysis): rate limiting currently always allows requests."
+            },
+            {
+              "id": "D03-T005",
+              "domain_id": "D03",
+              "work_package_id": "D03-WP02",
+              "title": "Configure security headers",
+              "description": "Define and enforce security response headers for all worker responses per current best practice for the deployment target.",
+              "type": "security",
+              "priority": "medium",
+              "status": "not_started",
+              "dependencies": [],
+              "acceptance_criteria": [
+                "Header set defined and documented",
+                "All responses carry the defined security headers"
+              ],
+              "verification": "Automated check inspects live responses for the required header set.",
+              "risk": "medium",
+              "complexity": "low",
+              "owner_role": "security-engineer",
+              "approval_required": false,
+              "blocking_reason": null,
+              "evidence": null
+            },
+            {
+              "id": "D03-T006",
+              "domain_id": "D03",
+              "work_package_id": "D03-WP02",
+              "title": "Define CORS policies",
+              "description": "Define and enforce CORS policies restricting cross-origin access to the API to approved origins only.",
+              "type": "security",
+              "priority": "medium",
+              "status": "not_started",
+              "dependencies": [],
+              "acceptance_criteria": [
+                "Approved origin list documented",
+                "Cross-origin requests outside the list are rejected"
+              ],
+              "verification": "Integration tests assert allowed and rejected origin behavior.",
+              "risk": "medium",
+              "complexity": "low",
+              "owner_role": "security-engineer",
+              "approval_required": false,
+              "blocking_reason": null,
+              "evidence": null
+            },
+            {
+              "id": "D03-T007",
+              "domain_id": "D03",
+              "work_package_id": "D03-WP02",
+              "title": "Authorization and role enforcement",
+              "description": "Implement server-side authorization and role enforcement for protected operations. Depends on real session validation being functional; enforcement without real authentication would be bypassable.",
+              "type": "security",
+              "priority": "high",
+              "status": "not_started",
+              "dependencies": ["D02-T007"],
+              "acceptance_criteria": [
+                "Every protected operation enforces its required role server-side",
+                "Enforcement cannot be bypassed by client-side state"
+              ],
+              "verification": "Security tests attempt protected operations with insufficient roles and assert rejection.",
+              "risk": "high",
+              "complexity": "high",
+              "owner_role": "security-engineer",
+              "approval_required": false,
+              "blocking_reason": null,
+              "evidence": null
+            }
+          ]
+        },
+        {
+          "id": "D03-WP03",
+          "name": "Security Verification",
+          "tasks": [
+            {
+              "id": "D03-T008",
+              "domain_id": "D03",
+              "work_package_id": "D03-WP03",
+              "title": "Security review of authentication implementation",
+              "description": "Formal security review of the implemented authentication stack (session validation, login, logout, expiration, hashing, rate limiting). Gate for production deployment and for the real patient data activation decision.",
+              "type": "security",
+              "priority": "high",
+              "status": "not_started",
+              "dependencies": ["D02-T008", "D02-T009", "D02-T010", "D03-T003", "D03-T004"],
+              "acceptance_criteria": [
+                "Review covers the full authentication stack with documented findings",
+                "All critical and high findings resolved or formally accepted"
+              ],
+              "verification": "Signed security review report; open findings tracked to closure.",
+              "risk": "high",
+              "complexity": "high",
+              "owner_role": "security-engineer",
+              "approval_required": true,
+              "blocking_reason": null,
+              "evidence": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D04",
+      "name": "DevOps & CI/CD",
+      "description": "Cloudflare deployment, Wrangler configuration, build pipelines, environment configuration, secrets management, deployment verification, rollback strategy, production readiness.",
+      "work_packages": [
+        {
+          "id": "D04-WP01",
+          "name": "Repository & Build Hygiene",
+          "tasks": [
+            {
+              "id": "D04-T001",
+              "domain_id": "D04",
+              "work_package_id": "D04-WP01",
+              "title": "Untrack dist-worker/ and add to .gitignore",
+              "description": "Verified findings: dist-worker/ is untracked and dist-worker/ is missing from .gitignore. Add dist-worker/ to .gitignore so build output stops polluting repository status. This task registers the finding; it is not executed during this planning operation.",
+              "type": "maintenance",
+              "priority": "low",
+              "status": "pending",
+              "dependencies": [],
+              "acceptance_criteria": [
+                "dist-worker/ entry present in .gitignore",
+                "git status no longer reports dist-worker/ changes"
+              ],
+              "verification": "git status and git check-ignore confirm the path is ignored.",
+              "risk": "low",
+              "complexity": "low",
+              "owner_role": "devops-engineer",
+              "approval_required": false,
+              "blocking_reason": null,
+              "evidence": "Verified findings (2026-12-05 analysis): dist-worker/ is untracked; dist-worker/ is missing from .gitignore."
+            }
+          ]
+        },
+        {
+          "id": "D04-WP02",
+          "name": "Cloudflare Configuration",
+          "tasks": [
+            {
+              "id": "D04-T002",
+              "domain_id": "D04",
+              "work_package_id": "D04-WP02",
+              "title": "Wrangler asset binding configuration",
+              "description": "Wrangler asset binding is verified per the verified project analysis.",
+              "type": "infrastructure",
+              "priority": "high",
+              "status": "completed",
+              "dependencies": [],
+              "acceptance_criteria": [
+                "Asset binding resolves correctly during deployment"
+              ],
+              "verification": "Deployment verification (D04-T006) re-checks the binding on each deploy.",
+              "risk": "low",
+              "complexity": "low",
+              "owner_role": "devops-engineer",
+              "approval_required": false,
+              "blocking_reason": null,
+              "evidence": "Verified finding (2026-12-05 analysis): Wrangler asset binding is verified."
+            },
+            {
+              "id": "D04-T003",
+              "domain_id": "D04",
+              "work_package_id": "D04-WP02",
+              "title": "Environment configuration",
+              "description": "Define environment-specific configuration (environments, variables, bindings) for preview and production. Depends on the credential audit inventory so no exposed credential is reused as configuration.",
+              "type": "infrastructure",
+              "priority": "high",
+              "status": "not_started",
+              "dependencies": ["D03-T001"],
+              "acceptance_criteria": [
+                "Environment matrix documented (preview/production)",
+                "All configuration values mapped to approved sources"
+              ],
+              "verification": "Configuration reviewed against the credential audit; no hardcoded environment values remain.",
+              "risk": "medium",
+              "complexity": "medium",
+              "owner_role": "devops-engineer",
+              "approval_required": false,
+              "blocking_reason": null,
+              "evidence": null
+            },
+            {
+              "id": "D04-T004",
+              "domain_id": "D04",
+              "work_package_id": "D04-WP02",
+              "title": "Secrets management",
+              "description": "Manage secrets exclusively through the approved secrets mechanism; no secrets in repository or build logs. Target destination for rotated credentials (D03-T002).",
+              "type": "infrastructure",
+              "priority": "high",
+              "status": "not_started",
+              "dependencies": ["D04-T003"],
+              "acceptance_criteria": [
+                "All secrets stored in the approved secrets mechanism",
+                "No secret values appear in repository, logs or build output"
+              ],
+              "verification": "Secret scanning over repository and CI logs returns no hits.",
+              "risk": "high",
+              "complexity": "medium",
+              "owner_role": "devops-engineer",
+              "approval_required": false,
+              "blocking_reason": null,
+              "evidence": null
+            }
+          ]
+        },
+        {
+          "id": "D04-WP03",
+          "name": "Deployment Pipeline & Production Readiness",
+          "tasks": [
+            {
+              "id": "D04-T005",
+              "domain_id": "D04",
+              "work_package_id": "D04-WP03",
+              "title": "Build pipeline for worker and frontend",
+              "description": "Automated build pipeline producing verified artifacts for worker and frontend outputs on every change.",
+              "type": "infrastructure",
+              "priority": "high",
+              "status": "not_started",
+              "dependencies": ["D04-T001"],
+              "acceptance_criteria": [
+                "Pipeline builds both outputs from a clean checkout",
+                "Build failures block artifact publication"
+              ],
+              "verification": "Clean-checkout pipeline run produces working artifacts; failure path exercised once deliberately.",
+              "risk": "medium",
+              "complexity": "medium",
+              "owner_role": "devops-engineer",
+              "approval_required": false,
+              "blocking_reason": null,
+              "evidence": null
+            },
+            {
+              "id": "D04-T006",
+              "domain_id": "D04",
+              "work_package_id": "D04-WP03",
+              "title": "Deployment verification procedure",
+              "description": "Post-deployment verification checklist confirming the deployed worker and frontend are healthy (routes respond, asset binding resolves, configured checks pass).",
+              "type": "infrastructure",
+              "priority": "medium",
+              "status": "not_started",
+              "dependencies": ["D04-T005"],
+              "acceptance_criteria": [
+                "Checklist covers worker health and asset availability",
+                "Verification executed and recorded for every deployment"
+              ],
+              "verification": "Deployment records include completed verification checklists.",
+              "risk": "medium",
+              "complexity": "low",
+              "owner_role": "devops-engineer",
+              "approval_required": false,
+              "blocking_reason": null,
+              "evidence": null
+            },
+            {
+              "id": "D04-T007",
+              "domain_id": "D04",
+              "work_package_id": "D04-WP03",
+              "title": "Rollback strategy",
+              "description": "Define the rollback procedure for a failed or regressed deployment, including triggers, steps and expected recovery time.",
+              "type": "documentation",
+              "priority": "medium",
+              "status": "not_started",
+              "dependencies": ["D04-T006"],
+              "acceptance_criteria": [
+                "Rollback procedure documented and actionable",
+                "Rollback exercised at least once in a non-production environment"
+              ],
+              "verification": "Rollback rehearsal record exists; procedure matches the exercised steps.",
+              "risk": "medium",
+              "complexity": "low",
+              "owner_role": "devops-engineer",
+              "approval_required": false,
+              "blocking_reason": null,
+              "evidence": null
+            },
+            {
+              "id": "D04-T008",
+              "domain_id": "D04",
+              "work_package_id": "D04-WP03",
+              "title": "Production deployment",
+              "description": "Deploy to production. Gated on security review completion and environment/secrets readiness per the cross-domain dependency rules.",
+              "type": "infrastructure",
+              "priority": "critical",
+              "status": "blocked",
+              "dependencies": ["D04-T003", "D04-T004", "D04-T005", "D04-T006", "D03-T008"],
+              "acceptance_criteria": [
+                "Deployment completed with recorded verification checklist",
+                "Rollback procedure available at deployment time"
+              ],
+              "verification": "Deployment record includes verification output and environment identifiers.",
+              "risk": "high",
+              "complexity": "medium",
+              "owner_role": "devops-engineer",
+              "approval_required": true,
+              "blocking_reason": "Blocked on security review (D03-T008) — authentication stack not yet implemented or reviewed — and on environment/secrets readiness (D04-T003, D04-T004). Production readiness cannot be declared before these complete.",
+              "evidence": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D05",
+      "name": "Database & Data Management",
+      "description": "JSON content structures, database architecture, Cloudflare D1 readiness, data validation, schema migrations, backup and recovery, synthetic patient data, data integrity.",
+      "work_packages": [
+        {
+          "id": "D05-WP01",
+          "name": "Content Data Structures",
+          "tasks": [
+            {
+              "id": "D05-T001",
+              "domain_id": "D05",
+              "work_package_id": "D05-WP01",
+              "title": "Define JSON content structures",
+              "description": "Define the JSON content structures consumed by the frontend and admin CMS, including schemas and versioning.",
+              "type": "implementation",
+              "priority": "medium",
+              "status": "not_started",
+              "dependencies": [],
+              "acceptance_criteria": [
+                "Content structures documented with schemas",
+                "Structure versioning strategy defined"
+              ],
+              "verification": "Schema documents reviewed; sample content validates against the schemas.",
+              "risk": "low",
+              "complexity": "medium",
+              "owner_role": "data-engineer",
+              "approval_required": false,
+              "blocking_reason": null,
+              "evidence": null
+            },
+            {
+              "id": "D05-T002",
+              "domain_id": "D05",
+              "work_package_id": "D05-WP01",
+              "title": "Content data validation",
+              "description": "Implement validation of content data against the defined structures before content is published or consumed.",
+              "type": "implementation",
+              "priority": "medium",
+              "status": "not_started",
+              "dependencies": ["D05-T001"],
+              "acceptance_criteria": [
+                "Invalid content is rejected before publication",
+                "Validation errors are actionable"
+              ],
+              "verification": "Test suite feeds invalid content and asserts rejection with useful errors.",
+              "risk": "low",
+              "complexity": "low",
+              "owner_role": "data-engineer",
+              "approval_required": false,
+              "blocking_reason": null,
+              "evidence": null
+            }
+          ]
+        },
+        {
+          "id": "D05-WP02",
+          "name": "Cloudflare D1 Readiness",
+          "tasks": [
+            {
+              "id": "D05-T003",
+              "domain_id": "D05",
+              "work_package_id": "D05-WP02",
+              "title": "D1 database schema design",
+              "description": "Design the Cloudflare D1 schema covering current JSON content needs and future persistence requirements, using the access patterns identified by the API contracts.",
+              "type": "analysis",
+              "priority": "high",
+              "status": "not_started",
+              "dependencies": ["D05-T001", "D02-T002"],
+              "acceptance_criteria": [
+                "Schema design documented and mapped to content structures",
+                "Access patterns identified for API needs"
+              ],
+              "verification": "Design reviewed against API contract needs (D02-T002 output).",
+              "risk": "medium",
+              "complexity": "medium",
+              "owner_role": "data-engineer",
+              "approval_required": false,
+              "blocking_reason": null,
+              "evidence": null
+            },
+            {
+              "id": "D05-T004",
+              "domain_id": "D05",
+              "work_package_id": "D05-WP02",
+              "title": "Schema migration tooling",
+              "description": "Implement versioned schema migrations for D1 with forward and documented backward steps.",
+              "type": "implementation",
+              "priority": "medium",
+              "status": "not_started",
+              "dependencies": ["D05-T003"],
+              "acceptance_criteria": [
+                "Migrations are versioned and repeatable",
+                "Migration history recorded per environment"
+              ],
+              "verification": "Migration applied to a scratch database then verified; rollback path tested once.",
+              "risk": "medium",
+              "complexity": "medium",
+              "owner_role": "data-engineer",
+              "approval_required": false,
+              "blocking_reason": null,
+              "evidence": null
+            },
+            {
+              "id": "D05-T005",
+              "domain_id": "D05",
+              "work_package_id": "D05-WP02",
+              "title": "Backup and recovery plan",
+              "description": "Define backup cadence, storage and recovery procedure for content and database data.",
+              "type": "documentation",
+              "priority": "medium",
+              "status": "not_started",
+              "dependencies": ["D05-T003"],
+              "acceptance_criteria": [
+                "Backup cadence and retention defined",
+                "Recovery procedure documented and tested once"
+              ],
+              "verification": "Recovery rehearsal record exists.",
+              "risk": "medium",
+              "complexity": "low",
+              "owner_role": "data-engineer",
+              "approval_required": false,
+              "blocking_reason": null,
+              "evidence": null
+            }
+          ]
+        },
+        {
+          "id": "D05-WP03",
+          "name": "Patient Data",
+          "tasks": [
+            {
+              "id": "D05-T006",
+              "domain_id": "D05",
+              "work_package_id": "D05-WP03",
+              "title": "Synthetic patient dataset",
+              "description": "Verified finding: patient demo data is synthetic. The demo dataset is synthetic, so no real patient data is currently processed.",
+              "type": "implementation",
+              "priority": "high",
+              "status": "completed",
+              "dependencies": [],
+              "acceptance_criteria": [
+                "Demo dataset remains fully synthetic",
+                "Dataset documented as synthetic at point of use"
+              ],
+              "verification": "Periodic check that demo datasets contain no real patient identifiers.",
+              "risk": "low",
+              "complexity": "low",
+              "owner_role": "data-engineer",
+              "approval_required": false,
+              "blocking_reason": null,
+              "evidence": "Verified finding (2026-12-05 analysis): patient demo data is synthetic."
+            },
+            {
+              "id": "D05-T007",
+              "domain_id": "D05",
+              "work_package_id": "D05-WP03",
+              "title": "Data integrity checks",
+              "description": "Define and implement integrity checks for stored data (consistency between related records, completeness of required fields).",
+              "type": "implementation",
+              "priority": "medium",
+              "status": "not_started",
+              "dependencies": ["D05-T002"],
+              "acceptance_criteria": [
+                "Integrity rules defined for all stored entities",
+                "Violations detected and reported"
+              ],
+              "verification": "Test suite introduces violations and asserts detection.",
+              "risk": "medium",
+              "complexity": "medium",
+              "owner_role": "data-engineer",
+              "approval_required": false,
+              "blocking_reason": null,
+              "evidence": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D06",
+      "name": "QA & Testing",
+      "description": "Unit tests, integration tests, authentication tests, API tests, regression tests, build verification, security testing, acceptance testing.",
+      "work_packages": [
+        {
+          "id": "D06-WP01",
+          "name": "Verified Test Baseline",
+          "tasks": [
+            {
+              "id": "D06-T001",
+              "domain_id": "D06",
+              "work_package_id": "D06-WP01",
+              "title": "Worker typecheck verification",
+              "description": "Worker typecheck passes per the verified project analysis. Records the baseline only; it does not prove any feature beyond compilation is complete.",
+              "type": "testing",
+              "priority": "medium",
+              "status": "completed",
+              "dependencies": [],
+              "acceptance_criteria": [
+                "Worker typecheck completes without errors"
+              ],
+              "verification": "Typecheck runs in CI on every worker change.",
+              "risk": "low",
+              "complexity": "low",
+              "owner_role": "qa-engineer",
+              "approval_required": false,
+              "blocking_reason": null,
+              "evidence": "Verified finding (2026-12-05 analysis): worker typecheck passes."
+            },
+            {
+              "id": "D06-T002",
+              "domain_id": "D06",
+              "work_package_id": "D06-WP01",
+              "title": "Worker test suite",
+              "description": "Worker tests pass 40/40 per the verified project analysis. Baseline record only; authentication behavior is not covered (see D06-T005).",
+              "type": "testing",
+              "priority": "medium",
+              "status": "completed",
+              "dependencies": [],
+              "acceptance_criteria": [
+                "All 40 worker tests pass"
+              ],
+              "verification": "Suite runs in CI on every worker change.",
+              "risk": "low",
+              "complexity": "low",
+              "owner_role": "qa-engineer",
+              "approval_required": false,
+              "blocking_reason": null,
+              "evidence": "Verified finding (2026-12-05 analysis): worker tests pass 40/40."
+            },
+            {
+              "id": "D06-T003",
+              "domain_id": "D06",
+              "work_package_id": "D06-WP01",
+              "title": "Main build verification",
+              "description": "Main build passes per the verified project analysis.",
+              "type": "testing",
+              "priority": "medium",
+              "status": "completed",
+              "dependencies": [],
+              "acceptance_criteria": [
+                "Main build completes without errors"
+              ],
+              "verification": "Build runs in CI on every change.",
+              "risk": "low",
+              "complexity": "low",
+              "owner_role": "qa-engineer",
+              "approval_required": false,
+              "blocking_reason": null,
+              "evidence": "Verified finding (2026-12-05 analysis): main build passes."
+            },
+            {
+              "id": "D06-T004",
+              "domain_id": "D06",
+              "work_package_id": "D06-WP01",
+              "title": "Main test suite",
+              "description": "Main tests pass 128/128 per the verified project analysis.",
+              "type": "testing",
+              "priority": "medium",
+              "status": "completed",
+              "dependencies": [],
+              "acceptance_criteria": [
+                "All 128 main tests pass"
+              ],
+              "verification": "Suite runs in CI on every change.",
+              "risk": "low",
+              "complexity": "low",
+              "owner_role": "qa-engineer",
+              "approval_required": false,
+              "blocking_reason": null,
+              "evidence": "Verified finding (2026-12-05 analysis): main tests pass 128/128."
+            }
+          ]
+        },
+        {
+          "id": "D06-WP02",
+          "name": "Authentication Test Coverage",
+          "tasks": [
+            {
+              "id": "D06-T005",
+              "domain_id": "D06",
+              "work_package_id": "D06-WP02",
+              "title": "Authentication test suite",
+              "description": "Verified finding: authentication-specific tests are not implemented. Implement tests for session validation, login, logout and expiration against the implemented authentication behavior.",
+              "type": "testing",
+              "priority": "high",
+              "status": "pending",
+              "dependencies": ["D02-T007", "D02-T008", "D02-T009", "D02-T010"],
+              "acceptance_criteria": [
+                "Valid, invalid and expired session cases covered",
+                "Login success, wrong-credential and unknown-identity cases covered",
+                "Logout invalidation covered"
+              ],
+              "verification": "Suite runs in CI; failing authentication behavior blocks merge.",
+              "risk": "medium",
+              "complexity": "medium",
+              "owner_role": "qa-engineer",
+              "approval_required": false,
+              "blocking_reason": null,
+              "evidence": "Verified finding (2026-12-05 analysis): authentication-specific tests are not implemented."
+            }
+          ]
+        },
+        {
+          "id": "D06-WP03",
+          "name": "Broader Test Architecture",
+          "tasks": [
+            {
+              "id": "D06-T006",
+              "domain_id": "D06",
+              "work_package_id": "D06-WP03",
+              "title": "API integration tests",
+              "description": "Integration tests for the API surface: routing, validation and error handling per the API contracts.",
+              "type": "testing",
+              "priority": "medium",
+              "status": "not_started",
+              "dependencies": ["D02-T003", "D02-T004"],
+              "acceptance_criteria": [
+                "Every endpoint has integration coverage",
+                "Error paths per contract covered"
+              ],
+              "verification": "Integration suite runs in CI against a running worker.",
+              "risk": "medium",
+              "complexity": "medium",
+              "owner_role": "qa-engineer",
+              "approval_required": false,
+              "blocking_reason": null,
+              "evidence": null
+            },
+            {
+              "id": "D06-T007",
+              "domain_id": "D06",
+              "work_package_id": "D06-WP03",
+              "title": "Regression suite",
+              "description": "Consolidated regression suite gating releases, combining unit, integration and authentication suites.",
+              "type": "testing",
+              "priority": "medium",
+              "status": "not_started",
+              "dependencies": ["D06-T005", "D06-T006"],
+              "acceptance_criteria": [
+                "Single regression entry point defined",
+                "Release gate requires green regression run"
+              ],
+              "verification": "Release checklist references the regression run result.",
+              "risk": "low",
+              "complexity": "medium",
+              "owner_role": "qa-engineer",
+              "approval_required": false,
+              "blocking_reason": null,
+              "evidence": null
+            },
+            {
+              "id": "D06-T008",
+              "domain_id": "D06",
+              "work_package_id": "D06-WP03",
+              "title": "Security testing",
+              "description": "Security-focused tests: rate limiting enforcement, authentication bypass attempts, authorization boundary checks.",
+              "type": "testing",
+              "priority": "high",
+              "status": "not_started",
+              "dependencies": ["D03-T003", "D03-T004", "D03-T007"],
+              "acceptance_criteria": [
+                "Rate limiting thresholds tested",
+                "Auth bypass attempts all rejected",
+                "Role boundary cases tested"
+              ],
+              "verification": "Security test suite runs in CI; findings feed the security review (D03-T008).",
+              "risk": "high",
+              "complexity": "medium",
+              "owner_role": "qa-engineer",
+              "approval_required": false,
+              "blocking_reason": null,
+              "evidence": null
+            },
+            {
+              "id": "D06-T009",
+              "domain_id": "D06",
+              "work_package_id": "D06-WP03",
+              "title": "Acceptance testing",
+              "description": "Acceptance tests validating user-visible flows end to end ahead of production readiness declaration.",
+              "type": "testing",
+              "priority": "medium",
+              "status": "not_started",
+              "dependencies": ["D06-T007"],
+              "acceptance_criteria": [
+                "Core user flows covered by acceptance scenarios",
+                "Acceptance results recorded per release candidate"
+              ],
+              "verification": "Acceptance report reviewed at release readiness checkpoint.",
+              "risk": "medium",
+              "complexity": "medium",
+              "owner_role": "qa-engineer",
+              "approval_required": false,
+              "blocking_reason": null,
+              "evidence": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D07",
+      "name": "Compliance & Governance",
+      "description": "Patient data privacy, legal approval, data access policies, retention policies, administrative permissions, real patient data approval gates.",
+      "work_packages": [
+        {
+          "id": "D07-WP01",
+          "name": "Data Governance Policies",
+          "tasks": [
+            {
+              "id": "D07-T001",
+              "domain_id": "D07",
+              "work_package_id": "D07-WP01",
+              "title": "Data access policy",
+              "description": "Define who may access which data classes, under which conditions, and how access is logged.",
+              "type": "documentation",
+              "priority": "high",
+              "status": "not_started",
+              "dependencies": [],
+              "acceptance_criteria": [
+                "Data classes and access roles defined",
+                "Access logging requirements specified"
+              ],
+              "verification": "Policy approved by compliance owner; implementation enforcement mapped to D03-T007.",
+              "risk": "high",
+              "complexity": "medium",
+              "owner_role": "compliance-officer",
+              "approval_required": true,
+              "blocking_reason": null,
+              "evidence": null
+            },
+            {
+              "id": "D07-T002",
+              "domain_id": "D07",
+              "work_package_id": "D07-WP01",
+              "title": "Data retention policy",
+              "description": "Define retention periods and deletion procedures for each data class, including backups.",
+              "type": "documentation",
+              "priority": "medium",
+              "status": "not_started",
+              "dependencies": ["D07-T001"],
+              "acceptance_criteria": [
+                "Retention periods defined per data class",
+                "Deletion procedure covers primary storage and backups"
+              ],
+              "verification": "Policy approved; deletion procedure exercised once on test data.",
+              "risk": "medium",
+              "complexity": "low",
+              "owner_role": "compliance-officer",
+              "approval_required": true,
+              "blocking_reason": null,
+              "evidence": null
+            },
+            {
+              "id": "D07-T003",
+              "domain_id": "D07",
+              "work_package_id": "D07-WP01",
+              "title": "Administrative permissions governance",
+              "description": "Define the administrative permission model: which administrative actions exist, which roles may perform them, and how permission changes are approved and audited. Consumed by the CMS implementation (D01-T006) and role enforcement (D03-T007).",
+              "type": "documentation",
+              "priority": "high",
+              "status": "not_started",
+              "dependencies": ["D07-T001"],
+              "acceptance_criteria": [
+                "Administrative action inventory exists with required roles",
+                "Permission change procedure with approval and audit defined"
+              ],
+              "verification": "Model approved and referenced by CMS and role enforcement acceptance criteria.",
+              "risk": "high",
+              "complexity": "medium",
+              "owner_role": "compliance-officer",
+              "approval_required": true,
+              "blocking_reason": null,
+              "evidence": null
+            },
+            {
+              "id": "D07-T004",
+              "domain_id": "D07",
+              "work_package_id": "D07-WP01",
+              "title": "Patient data privacy compliance review",
+              "description": "Review the system's handling of patient-related data against privacy requirements, covering the synthetic dataset boundary and what activation of real patient data would require.",
+              "type": "analysis",
+              "priority": "critical",
+              "status": "not_started",
+              "dependencies": ["D07-T001", "D07-T002"],
+              "acceptance_criteria": [
+                "Privacy review report exists covering all patient-data touchpoints",
+                "Gaps listed with required remediation"
+              ],
+              "verification": "Report approved by compliance owner; remediation items registered as tasks.",
+              "risk": "high",
+              "complexity": "medium",
+              "owner_role": "compliance-officer",
+              "approval_required": true,
+              "blocking_reason": null,
+              "evidence": null
+            }
+          ]
+        },
+        {
+          "id": "D07-WP02",
+          "name": "Real Patient Data Approval Gates",
+          "tasks": [
+            {
+              "id": "D07-T005",
+              "domain_id": "D07",
+              "work_package_id": "D07-WP02",
+              "title": "Legal approval for real patient data",
+              "description": "Obtain explicit legal approval before any real patient data is introduced. Verified finding: real patient data requires explicit legal and security approval; currently only synthetic data is in use.",
+              "type": "approval",
+              "priority": "critical",
+              "status": "blocked",
+              "dependencies": ["D07-T004"],
+              "acceptance_criteria": [
+                "Written legal approval exists and is recorded",
+                "Approval scope matches the data classes to be processed"
+              ],
+              "verification": "Approval record stored with legal owner identified and date affixed.",
+              "risk": "critical",
+              "complexity": "low",
+              "owner_role": "compliance-officer",
+              "approval_required": true,
+              "blocking_reason": "Blocked: legal counsel review has not been conducted and no approval evidence exists. The privacy compliance review (D07-T004) must complete first so legal sees the full data-handling picture.",
+              "evidence": "Verified finding (2026-12-05 analysis): real patient data requires explicit legal and security approval."
+            },
+            {
+              "id": "D07-T006",
+              "domain_id": "D07",
+              "work_package_id": "D07-WP02",
+              "title": "Real patient data activation gate",
+              "description": "Formal go/no-go gate for activating real patient data. Requires both the legal approval (D07-T005) and a passed security review of the authentication and access control stack (D03-T008). Until this gate passes, the project remains on synthetic data (D05-T006).",
+              "type": "approval",
+              "priority": "critical",
+              "status": "blocked",
+              "dependencies": ["D07-T005", "D03-T008"],
+              "acceptance_criteria": [
+                "Legal approval record present",
+                "Security review passed with no open critical findings",
+                "Go decision recorded by accountable owner"
+              ],
+              "verification": "Gate decision record references both approval artifacts by date and version.",
+              "risk": "critical",
+              "complexity": "low",
+              "owner_role": "product-owner",
+              "approval_required": true,
+              "blocking_reason": "Blocked on both required prerequisites: legal approval (D07-T005) is not obtained and the security review (D03-T008) cannot run until authentication is implemented.",
+              "evidence": "Verified finding (2026-12-05 analysis): real patient data requires explicit legal and security approval."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D08",
+      "name": "Documentation & Architecture",
+      "description": "Architecture documentation, technical specifications, API documentation, developer guides, operational procedures, decision records, documentation consistency.",
+      "work_packages": [
+        {
+          "id": "D08-WP01",
+          "name": "Existing Documentation",
+          "tasks": [
+            {
+              "id": "D08-T001",
+              "domain_id": "D08",
+              "work_package_id": "D08-WP01",
+              "title": "Phase 1 documentation",
+              "description": "Phase 1 documentation exists per the verified project analysis. Preserved as the record of Phase 1 scope.",
+              "type": "documentation",
+              "priority": "medium",
+              "status": "completed",
+              "dependencies": [],
+              "acceptance_criteria": [
+                "Phase 1 scope documented"
+              ],
+              "verification": "Document located and reviewed during the 2026-12-05 analysis.",
+              "risk": "low",
+              "complexity": "low",
+              "owner_role": "technical-writer",
+              "approval_required": false,
+              "blocking_reason": null,
+              "evidence": "Verified finding (2026-12-05 analysis): Phase 1 documentation exists."
+            },
+            {
+              "id": "D08-T002",
+              "domain_id": "D08",
+              "work_package_id": "D08-WP01",
+              "title": "Phase 2 authentication design",
+              "description": "Phase 2 authentication design exists per the verified project analysis. Implementation remains pending — the design does not prove implementation (see D02-WP03 tasks).",
+              "type": "documentation",
+              "priority": "high",
+              "status": "completed",
+              "dependencies": [],
+              "acceptance_criteria": [
+                "Authentication design documented"
+              ],
+              "verification": "Document located and reviewed during the 2026-12-05 analysis.",
+              "risk": "low",
+              "complexity": "low",
+              "owner_role": "technical-writer",
+              "approval_required": false,
+              "blocking_reason": null,
+              "evidence": "Verified finding (2026-12-05 analysis): Phase 2 authentication design exists; implementation remains pending."
+            }
+          ]
+        },
+        {
+          "id": "D08-WP02",
+          "name": "Architecture Governance",
+          "tasks": [
+            {
+              "id": "D08-T003",
+              "domain_id": "D08",
+              "work_package_id": "D08-WP02",
+              "title": "Authentication architecture approval decision record",
+              "description": "Formal decision record approving the authentication architecture (based on the existing Phase 2 authentication design). This approval is the prerequisite for API contracts (D02-T002), hashing integration (D03-T003) and session validation implementation (D02-T007).",
+              "type": "approval",
+              "priority": "critical",
+              "status": "pending",
+              "dependencies": ["D08-T002"],
+              "acceptance_criteria": [
+                "Decision record states the approved architecture and its parameters",
+                "Decision signed by the accountable owner"
+              ],
+              "verification": "Decision record stored and referenced by the dependent tasks' acceptance criteria.",
+              "risk": "high",
+              "complexity": "low",
+              "owner_role": "product-owner",
+              "approval_required": true,
+              "blocking_reason": null,
+              "evidence": null
+            },
+            {
+              "id": "D08-T004",
+              "domain_id": "D08",
+              "work_package_id": "D08-WP02",
+              "title": "API documentation",
+              "description": "Publish API documentation generated from or aligned with the API contracts (D02-T002).",
+              "type": "documentation",
+              "priority": "medium",
+              "status": "not_started",
+              "dependencies": ["D02-T002"],
+              "acceptance_criteria": [
+                "Every contracted endpoint documented",
+                "Error model documented"
+              ],
+              "verification": "Documentation reviewed against contract definitions; no undocumented endpoints.",
+              "risk": "low",
+              "complexity": "low",
+              "owner_role": "technical-writer",
+              "approval_required": false,
+              "blocking_reason": null,
+              "evidence": null
+            },
+            {
+              "id": "D08-T005",
+              "domain_id": "D08",
+              "work_package_id": "D08-WP02",
+              "title": "Developer guide",
+              "description": "Developer guide covering local setup, build, test and contribution workflow.",
+              "type": "documentation",
+              "priority": "low",
+              "status": "not_started",
+              "dependencies": ["D04-T005"],
+              "acceptance_criteria": [
+                "New developer can build and test locally by following the guide"
+              ],
+              "verification": "Guide followed once on a clean environment without assistance.",
+              "risk": "low",
+              "complexity": "low",
+              "owner_role": "technical-writer",
+              "approval_required": false,
+              "blocking_reason": null,
+              "evidence": null
+            },
+            {
+              "id": "D08-T006",
+              "domain_id": "D08",
+              "work_package_id": "D08-WP02",
+              "title": "Operational procedures",
+              "description": "Operational procedures for deployment, verification and rollback, aligned with the DevOps pipeline outputs.",
+              "type": "documentation",
+              "priority": "medium",
+              "status": "not_started",
+              "dependencies": ["D04-T006", "D04-T007"],
+              "acceptance_criteria": [
+                "Deploy, verify and rollback procedures documented",
+                "Procedures match rehearsed steps"
+              ],
+              "verification": "Procedures cross-checked against D04-T006/T007 records.",
+              "risk": "medium",
+              "complexity": "low",
+              "owner_role": "technical-writer",
+              "approval_required": false,
+              "blocking_reason": null,
+              "evidence": null
+            },
+            {
+              "id": "D08-T007",
+              "domain_id": "D08",
+              "work_package_id": "D08-WP02",
+              "title": "Decision records (ADR) process",
+              "description": "Establish a lightweight architecture decision record process so future cross-domain decisions are traceable.",
+              "type": "documentation",
+              "priority": "low",
+              "status": "not_started",
+              "dependencies": [],
+              "acceptance_criteria": [
+                "ADR template and storage location defined",
+                "At least the first ADRs (architecture, auth) recorded in the process"
+              ],
+              "verification": "ADR index exists and D08-T003 is filed under it.",
+              "risk": "low",
+              "complexity": "low",
+              "owner_role": "technical-writer",
+              "approval_required": false,
+              "blocking_reason": null,
+              "evidence": null
+            },
+            {
+              "id": "D08-T008",
+              "domain_id": "D08",
+              "work_package_id": "D08-WP02",
+              "title": "Documentation consistency review",
+              "description": "Cross-review of all documentation for consistency (contracts vs docs, procedures vs pipeline, design vs implementation status). Re-run before production readiness declaration.",
+              "type": "documentation",
+              "priority": "low",
+              "status": "not_started",
+              "dependencies": ["D08-T004", "D08-T006"],
+              "acceptance_criteria": [
+                "Consistency findings list produced",
+                "All critical inconsistencies resolved"
+              ],
+              "verification": "Review report with resolution status per finding.",
+              "risk": "low",
+              "complexity": "low",
+              "owner_role": "technical-writer",
+              "approval_required": false,
+              "blocking_reason": null,
+              "evidence": null
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "cross_domain_dependencies": [
+    {"from": "D01-T006", "to": "D02-T002", "reason": "CMS interface consumes the backend API contracts"},
+    {"from": "D01-T006", "to": "D07-T003", "reason": "CMS enforces the governed administrative permission model"},
+    {"from": "D01-T008", "to": "D02-T002", "reason": "Frontend login integration depends on the backend login API contract"},
+    {"from": "D02-T002", "to": "D08-T003", "reason": "API contracts depend on the approved authentication architecture"},
+    {"from": "D02-T007", "to": "D08-T003", "reason": "Session validation implementation depends on the approved authentication architecture"},
+    {"from": "D02-T008", "to": "D03-T003", "reason": "Login implementation depends on security-approved password hashing"},
+    {"from": "D03-T003", "to": "D08-T003", "reason": "Password hashing parameters depend on the approved authentication architecture"},
+    {"from": "D03-T007", "to": "D02-T007", "reason": "Authorization enforcement depends on real server-side session validation"},
+    {"from": "D03-T008", "to": "D02-T008", "reason": "Security review covers the implemented login"},
+    {"from": "D03-T008", "to": "D02-T009", "reason": "Security review covers the implemented logout and session invalidation"},
+    {"from": "D03-T008", "to": "D02-T010", "reason": "Security review covers the implemented session expiration"},
+    {"from": "D04-T003", "to": "D03-T001", "reason": "Environment configuration must not reuse audited exposed credentials"},
+    {"from": "D04-T008", "to": "D03-T008", "reason": "Production deployment depends on security verification"},
+    {"from": "D05-T003", "to": "D02-T002", "reason": "D1 schema design consumes the API contract access patterns"},
+    {"from": "D06-T005", "to": "D02-T007", "reason": "Authentication tests depend on implemented session validation"},
+    {"from": "D06-T005", "to": "D02-T008", "reason": "Authentication tests depend on implemented login"},
+    {"from": "D06-T005", "to": "D02-T009", "reason": "Authentication tests depend on implemented logout invalidation"},
+    {"from": "D06-T005", "to": "D02-T010", "reason": "Authentication tests depend on implemented session expiration"},
+    {"from": "D06-T006", "to": "D02-T003", "reason": "API integration tests depend on implemented request routing"},
+    {"from": "D06-T006", "to": "D02-T004", "reason": "API integration tests depend on implemented request validation"},
+    {"from": "D06-T008", "to": "D03-T003", "reason": "Security tests depend on the integrated password hashing"},
+    {"from": "D06-T008", "to": "D03-T004", "reason": "Security tests depend on implemented rate limiting"},
+    {"from": "D06-T008", "to": "D03-T007", "reason": "Security tests depend on implemented role enforcement"},
+    {"from": "D07-T006", "to": "D03-T008", "reason": "Real patient data activation depends on security verification"},
+    {"from": "D08-T004", "to": "D02-T002", "reason": "API documentation depends on the API contracts"},
+    {"from": "D08-T005", "to": "D04-T005", "reason": "Developer guide depends on the build pipeline existing"},
+    {"from": "D08-T006", "to": "D04-T006", "reason": "Operational procedures align with the deployment verification procedure"},
+    {"from": "D08-T006", "to": "D04-T007", "reason": "Operational procedures align with the rollback strategy"}
+  ],
+  "milestones": [
+    {
+      "id": "MS-01",
+      "name": "Authentication Ready",
+      "description": "Real server-side authentication and session management implemented and tested. Aggregation only — not a chronological phase.",
+      "member_tasks": ["D02-T007", "D02-T008", "D02-T009", "D02-T010", "D03-T003", "D06-T005"]
+    },
+    {
+      "id": "MS-02",
+      "name": "CMS Operational",
+      "description": "Admin CMS interface operating against implemented contracts with governed permissions.",
+      "member_tasks": ["D01-T006", "D02-T002", "D02-T003", "D02-T004", "D02-T006", "D07-T003"]
+    },
+    {
+      "id": "MS-03",
+      "name": "Security Verified",
+      "description": "Credentials rotated, rate limiting real, security testing and review complete.",
+      "member_tasks": ["D03-T002", "D03-T004", "D03-T008", "D06-T008"]
+    },
+    {
+      "id": "MS-04",
+      "name": "Deployment Ready",
+      "description": "Pipeline, verification procedure and rollback strategy in place; production deployment gate satisfied.",
+      "member_tasks": ["D04-T005", "D04-T006", "D04-T007", "D04-T008"]
+    },
+    {
+      "id": "MS-05",
+      "name": "Production Ready",
+      "description": "Production deployed, acceptance tested, and all governance gates passed.",
+      "member_tasks": ["D04-T008", "D06-T009", "D07-T006", "D08-T008"]
+    }
+  ],
+  "project_summary": {
+    "derivation_note": "All progress values (overall completion, domain progress, milestone readiness, blocker lists) are derived at read time from domains[].work_packages[].tasks[]. Nothing here duplicates derived numbers.",
+    "source_provenance": "Task tree constructed 2026-12-05 exclusively from the verified findings supplied in the execution prompt. No Future Smile V5 repository or planning documents were found in the execution sandbox (upload folder contains only an unrelated userscript reference file).",
+    "uncertainty_registry": [
+      "U-01: No pre-existing task registry was found in the sandbox; all task IDs are newly assigned in the form D<domain>-T<nnn>. If a prior registry exists in the user's repository, IDs must be mapped onto it before adoption.",
+      "U-02: Tasks whose status is in_progress represent verified stubs (session validation, rate limiting): work exists but is not functional.",
+      "U-03: Risk and complexity values are architect estimates, not measurements.",
+      "U-04: Milestones are aggregation points only; they impose no chronological order.",
+      "U-05: Verified test counts (40/40, 128/128) are recorded as evidence of the baseline only — they do not imply any untested feature is complete."
+    ]
+  }
+}
