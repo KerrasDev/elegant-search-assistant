@@ -680,7 +680,7 @@ export const RAW_ENGINE_DATA = {
         "urlParam": "q"
       },
       "results": {
-        "listSelector": "ol.react-results--main>li[data-layout=\"organic\"],ol.react-results--main>li[data-layout=\"videos\"] div.module--carousel__item,ol.react-results--main>li:has(div[data-react-module-id=\"about\")"
+        "listSelector": "ol.react-results--main>li[data-layout=\"organic\"],ol.react-results--main>li[data-layout=\"videos\"] div.module--carousel__item,ol.react-results--main>li:has(div[data-react-module-id=\"about\"])"
       },
       "highlight": {
         "keywordSelectors": [
@@ -900,7 +900,7 @@ export const RAW_ENGINE_DATA = {
           "selector": "li[data-fast][class]",
           "detectSelector": ".OrganicHost-Content .OrganicHost-Description>div>span[class$='-Text'],[class*='Organic_with']>[class*='Organic']>span[class$='-Text']",
           "textPattern": "^(?:ad|[РекламPeknam]{7})$",
-          "note": "siteAdblockHandlers.Yandex — مطابقة نص Реклама/ad ثم disappear/إزالة (حرفي)؛ يسبقها نقر زر DistributionPopup (نفس المعالج)"
+          "note": "siteAdblockHandlers.Yandex — مطابقة نص Рекламا/ad ثم disappear/إزالة (حرفي)؛ يسبقها نقر زر DistributionPopup (نفس المعالج)"
         },
         "note": "antiAdsFn L1340-1343 حرفيًا + معالج متقدم"
       },
