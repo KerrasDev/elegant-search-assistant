@@ -680,7 +680,7 @@ export const RAW_ENGINE_DATA = {
         "urlParam": "q"
       },
       "results": {
-        "listSelector": "ol.react-results--main>li[data-layout=\"organic\"],ol.react-results--main>li[data-layout=\"videos\"] div.module--carousel__item,ol.react-results--main>li:has(div[data-react-module-id=\"about\"])"
+        "listSelector": "ol.react-results--main>li[data-layout=\"organic\"],ol.react-results--main>li[data-layout=\"videos\"] div.module--carousel__item,ol.react-results--main>li:has(div[data-react-module-id=\"about\")"
       },
       "highlight": {
         "keywordSelectors": [
@@ -923,7 +923,7 @@ export const RAW_ENGINE_DATA = {
       },
       "support": {
         "status": "active",
-        "notes": "⚠️ افتراض موثق: المصدر يبني المضيف ديناميكيًا من لغة الواجهة (ru→yandex.ru وإلا yandex.com — L1518)؛ الافتراضي هنا yandex.com والحل الديناميكي P06؛ حجب عميق بنص Рекламا"
+        "notes": "⚠️ افتراض موثق: المصدر يبني المضيف ديناميكيًا من لغة الواجهة (ru→yandex.ru وإلا yandex.com — L1518)؛ الافتراضي هنا yandex.com والحل الديناميكي P06؛ حجب عميق بنص Реклама"
       }
     },
     {
