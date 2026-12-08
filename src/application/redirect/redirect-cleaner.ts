@@ -177,7 +177,7 @@ export class RedirectCleaningService {
     }
     const original = linkEl.href;
     if (!isResolvableUrl(original)) {
-      // javascript:/data:/# — اختيار الأصل :not(ref^='javascript:']) (L934)
+      // javascript:/data:/# — اختيار الأصل :not([href^='javascript:']) (L934)
       return this.failure(linkEl, "مخطط غير مدعوم");
     }
     // قاعدة فك عند التحويم فقط — يستدعيها CSC من مستمع التحويم، لا هنا (موثق)

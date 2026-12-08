@@ -55,9 +55,9 @@ export interface PageDomPort {
   observeMutations(cb: (records: readonly unknown[]) => void): () => void;
   /** تسجيل تنقل SPA (navigation/pushState/replaceState — الأصل L2457-2460). */
   onSpaNavigation(cb: () => void): () => void;
-  /** فحص سياسة أمان الصفحة (securePage الأصل L2443). */
+  /** فحص سياسة أمان الصفحة (securePage الأصلي L2443). */
   isSecurePage(): boolean;
-  /** فحص صفحة الفهرس — لا استعلام بحث (checkIndexPage الأصل). */
+  /** فحص صفحة الفهرس — لا استعلام بحث (checkIndexPage الأصلي). */
   isIndexPage(): boolean;
   /**
    * إزالة قاعدة أنماط K1 (T010) — يزيل style#esa-highlight عند تعطيل
@@ -70,7 +70,7 @@ export interface PageDomPort {
 export interface SchedulerPort {
   /**
    * مؤقت قناة واحدة — يستدعي fn بعد delayMs من آخر نداء للمفتاح نفسه
-   * (throttle الأصل: قناة "mainTask" واحدة، نداءات الطفرات تتجدد لا تتراكم).
+   * (throttle الأصلي: قناة "mainTask" واحدة، نداءات الطفرات تتجدد لا تتراكم).
    */
   throttle(key: string, fn: () => void, delayMs: number): void;
   /** مؤقت فوري — لفصل المستمعين في الاختبارات. */
