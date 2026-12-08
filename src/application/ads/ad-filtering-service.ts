@@ -162,7 +162,7 @@ export class AdFilteringService {
     const candidates = this.safeQuery(rule.selector);
     for (const node of candidates) {
       let detected = false;
-      // فحص الكشف المزدوج (So360: نص 'إعلان' أو fallbackDetectSelector — L1122-1125)
+      // فحص الكشف المزدوج (So360: نص '广告' أو fallbackDetectSelector — L1122-1125)
       const detectEls = rule.detectSelector ? this.safeQueryIn(node, rule.detectSelector) : [];
       if (detectEls.length > 0) {
         if (rule.textPattern !== null && rule.textPattern !== undefined) {
